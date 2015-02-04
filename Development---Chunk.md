@@ -137,3 +137,20 @@ The result is pretty good:
 ![three blocks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/threeBlocks.png)
 
 _Note: check out commit a097212b19e9878b07e6d2e4c6a9a5a71dddd1b0_
+
+This technique obviously isn't very efficient. When the chunk is filled with more blocks, we draw a lot of triangles that are hidden behind other blocks and can never be seen.
+
+![three blocks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/inefficientRandomness.png)
+
+Fortunately, the fix is very easy:
+
+```cs
+// front
+if (!mBlocks.ContainsKey(new Block.Position(block.Key.X, block.Key.Y, block.Key.Z + 1))) {
+  // ...
+}
+```
+
+We only create a side if there is no block next to it, which is as simple as checking whether the block is in the list.
+
+I haven't done any measurements, but I know that this helps a lot.
