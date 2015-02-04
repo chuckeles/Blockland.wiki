@@ -136,7 +136,7 @@ That looks quite promising!
 
 ## Performance
 
-Next-up we need to look into the performance, because the terrain above (8x8x4 chunks) takes about 15 seconds to generate event on my quite high-end machine.
+Next-up we need to look into the performance, because the terrain above (8x8x4 chunks) takes about 15 seconds to generate even on my quite high-end machine.
 
 ***
 
