@@ -257,6 +257,10 @@ mousePrevious.Y = mouseState.Y;
 
 This allows us to freely move and examine the block from any direction.
 
-_TODO: Add block image_
+![blue block](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/blueBlock.png)
 
 There's no doubt that all this code will eventually be moved to it's own component, but for now, this will do.
+
+***
+
+Final version: f9d1f1bf63313f14b6333ba36e8f7f51673cfdd6.
