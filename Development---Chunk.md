@@ -154,3 +154,15 @@ if (!mBlocks.ContainsKey(new Block.Position(block.Key.X, block.Key.Y, block.Key.
 We only create a side if there is no block next to it, which is as simple as checking whether the block is in the list.
 
 I haven't done any measurements, but I know that this helps a lot.
+
+Now, when we increase the randomness chance to 0.995, which basically fills the chunk, we get this:
+
+_TODO: Add fat chunk_
+
+When we go inside, we can see, that no sides are created inside the chunk.
+
+_TODO: Add fat chunk from inside_
+
+***
+
+Final commit: _TODO_
