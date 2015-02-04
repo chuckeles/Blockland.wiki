@@ -181,3 +181,7 @@ float light = 0.75 + Normal.x / 8 + Normal.y / 4 + Normal.z / 10;
 That looks perfect!
 
 ![better basic light](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/basicLight2.png)
+
+***
+
+Finish: 341f19181595c86981bb8082718d717e2f8481d4.
