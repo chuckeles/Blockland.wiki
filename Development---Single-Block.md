@@ -1,0 +1,89 @@
+So to start off, I would like to see one block. The camera should be controllable by the player and basically move around.
+
+## One side
+
+For now there is just a square. Let's make it to one side of the block.
+
+```cs
+BufferObject element = new BufferObject(BufferObject.Type.Element);
+uint[] elementData = {
+                       0, 1, 2,
+                       0, 2, 3
+                     };
+element.CopyData(elementData, true);
+```
+
+First we create an element buffer object and copy data into it. Then instead of `GL.DrawArrays` we'll use `GL.DrawElements`.
+
+```cs
+GL.DrawElements(BeginMode.Triangles, 6, DrawElementsType.UnsignedInt, 0);
+```
+
+And it works!
+
+_TODO: Add image_
+
+## Camera
+
+Before we get into rendering the whole cube, I would like to make the camera. We'll use `GameObject` for that.
+
+```cs
+Transform cameraTransform = new Transform();
+GameObject camera = new GameObject();
+camera.AddComponent(cameraTransform);
+camera.AddComponent(new Camera());
+```
+
+I have created a simple `Camera` component as well.
+
+```cs
+public class Camera
+  : Component {
+
+  public Camera()
+    : base("Camera") {
+  }
+
+  public override void Attached(GameObject gameObject) {
+    base.Attached(gameObject);
+
+    gameObject.EnsureTransform();
+  }
+
+}
+```
+
+However, if we move the camera, nothing happens.
+
+```cs
+cameraTransform.Move(.5f, 0f, 0f);
+```
+
+_TODO: The same image_
+
+This is because the vertex shader doesn't yet use the view matrix. Let's fix that.
+
+```glsl
+in vec3 inPosition;
+
+uniform mat4 view;
+uniform mat4 projection;
+
+void main() {
+  gl_Position = view * projection * vec4(inPosition, 1.0);
+}
+```
+
+Then we have to pass he view matrix in the loop. The view matrix is computed as an inverse to the camera transform.
+
+```cs
+Matrix4 view = cameraTransform.Matrix.Inverted();
+shader.Uniform("view", ref view);
+```
+
+And there we go:
+
+_TODO: Add second image - moved side_
+
+***
+
