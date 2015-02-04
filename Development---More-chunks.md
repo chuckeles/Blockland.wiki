@@ -140,4 +140,4 @@ Next-up we need to look into the performance, because the terrain above (8x8x4 c
 
 ***
 
-Final commit: 2acaa937c45c7322210237bb8e4896a9ee4a365c.
+Final commit: [2acaa93](https://github.com/chuckeles/Blockland/tree/2acaa937c45c7322210237bb8e4896a9ee4a365c).
