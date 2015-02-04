@@ -1,0 +1,1 @@
+To smooth the current randomness of the chunk, we are going to use a [Simplex Noise](http://en.wikipedia.org/wiki/Simplex_noise).
