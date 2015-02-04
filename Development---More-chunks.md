@@ -88,4 +88,20 @@ private void UploadModel() {
 }
 ```
 
-_TODO: Add dull image_
+![two same chunks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/sameChunks.png)
+
+But they look the same! That's because when putting the coordinates to noise function, we only take into consideration the local coordinates. Let's fix that.
+
+```cs
+public void Generate(int chunkX, int chunkY, int chunkZ, float noiseScale = 10f) {
+  for (int x = 0; x < Size; ++x)
+    for (int y = 0; y < Size; ++y)
+      for (int z = 0; z < Size; ++z)
+        if (Noise.Generate((x + chunkX * Chunk.Size) / noiseScale, (y + chunkY * Chunk.Size) / noiseScale, (z + chunkZ * Chunk.Size) / noiseScale) > 0)
+          mBlocks.Add(new Block.Position(x, y, z), new Block());
+}
+```
+
+Then we just supply the chunk coordinates and we're good to go.
+
+![two chunks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/twoChunks.png)
