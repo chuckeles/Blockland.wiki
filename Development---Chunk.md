@@ -134,6 +134,6 @@ public void Build(ShaderProgram shader) {
 
 The result is pretty good:
 
-_TODO: Add image_
+![three blocks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/threeBlocks.png)
 
 _Note: check out commit a097212b19e9878b07e6d2e4c6a9a5a71dddd1b0_
