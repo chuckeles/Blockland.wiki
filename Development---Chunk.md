@@ -136,7 +136,7 @@ The result is pretty good:
 
 ![three blocks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/threeBlocks.png)
 
-_Note: check out commit a097212b19e9878b07e6d2e4c6a9a5a71dddd1b0_
+_Note: check out commit [a097212](https://github.com/chuckeles/Blockland/tree/a097212b19e9878b07e6d2e4c6a9a5a71dddd1b0)_
 
 This technique obviously isn't very efficient. When the chunk is filled with more blocks, we draw a lot of triangles that are hidden behind other blocks and can never be seen.
 
@@ -165,4 +165,4 @@ When we go inside, we can see, that no sides are created inside the chunk.
 
 ***
 
-Final commit: e77e16fa0b06262580161f773baaad6fd8c81a58.
+Final commit: [e77e16f](https://github.com/chuckeles/Blockland/tree/e77e16fa0b06262580161f773baaad6fd8c81a58).
