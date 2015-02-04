@@ -1,0 +1,1 @@
+Over the course of development, I will be posting sort of dev blogs here, explaining (mostly to myself), what have I done.
