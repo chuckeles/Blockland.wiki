@@ -85,4 +85,17 @@ And there we go:
 
 ![one side moved](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/oneSideMoved.png)
 
+### Keyboard
+
+Let's move the camera according to the input from the player. For now it will just move on the x and y axis.
+
+```cs
+int deltaX = (state[Key.D] ? 1 : 0) - (state[Key.A] ? 1 : 0);
+int deltaY = (state[Key.W] ? 1 : 0) - (state[Key.S] ? 1 : 0);
+
+cameraTransform.Move(deltaX * deltaTime * cameraSpeed, deltaY * deltaTime * cameraSpeed, 0f);
+```
+
+Notice that I have introduced `deltaTime`, which is easily calculate using built-in `Stopwatch`.
+
 ***
