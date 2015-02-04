@@ -99,3 +99,52 @@ cameraTransform.Move(deltaX * deltaTime * cameraSpeed, deltaY * deltaTime * came
 Notice that I have introduced `deltaTime`, which is easily calculate using built-in `Stopwatch`.
 
 ***
+
+## The block
+
+Now it's time to build the whole block, all 6 sides.
+
+First off, we add the rest of the verticies to the buffer:
+
+```cs
+float[] vertexData = {
+                       -1f, -1f, -10f,
+                        1f, -1f, -10f,
+                        1f,  1f, -10f,
+                       -1f,  1f, -10f,
+                        1f, -1f, -11f,
+                       -1f, -1f, -11f,
+                       -1f,  1f, -11f,
+                        1f,  1f, -11f,
+                     };
+```
+
+Now the elements:
+
+```cs
+uint[] elementData = {
+                       // front
+                       0, 1, 2,
+                       0, 2, 3,
+
+                       // back
+                       4, 5, 6,
+                       4, 6, 7,
+
+                       // right
+                       1, 4, 7,
+                       1, 7, 2,
+
+                       // left
+                       5, 0, 3,
+                       5, 3, 6,
+
+                       // top
+                       3, 2, 7,
+                       3, 7, 6,
+
+                       // bottom
+                       1, 0, 5,
+                       1, 5, 4
+                     };
+```
