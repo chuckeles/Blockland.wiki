@@ -140,7 +140,7 @@ _Note: check out commit a097212b19e9878b07e6d2e4c6a9a5a71dddd1b0_
 
 This technique obviously isn't very efficient. When the chunk is filled with more blocks, we draw a lot of triangles that are hidden behind other blocks and can never be seen.
 
-![three blocks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/inefficientRandomness.png)
+![randomness](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/inefficientRandomness.png)
 
 Fortunately, the fix is very easy:
 
@@ -157,12 +157,12 @@ I haven't done any measurements, but I know that this helps a lot.
 
 Now, when we increase the randomness chance to 0.995, which basically fills the chunk, we get this:
 
-_TODO: Add fat chunk_
+![fat chunk](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/fatChunk.png)
 
 When we go inside, we can see, that no sides are created inside the chunk.
 
-_TODO: Add fat chunk from inside_
+![fat chunk inside](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/fatChunkInside.png)
 
 ***
 
-Final commit: _TODO_
+Final commit: e77e16fa0b06262580161f773baaad6fd8c81a58.
