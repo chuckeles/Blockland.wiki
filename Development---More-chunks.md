@@ -31,6 +31,8 @@ chunkObject.AddComponent(chunk);
 AddGameObject(chunkObject);
 ```
 
+## Second chunk
+
 Now let's create a second chunk.
 
 ```cs
@@ -105,3 +107,29 @@ public void Generate(int chunkX, int chunkY, int chunkZ, float noiseScale = 10f)
 Then we just supply the chunk coordinates and we're good to go.
 
 ![two chunks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/twoChunks.png)
+
+## More chunks
+
+Let's create even more chunks!
+
+![threechunks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/threeChunks.png)
+
+That's 3x3x3 chunks. Decrease the noise scale and we get something like this:
+
+![finer detail](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/finerNoise.png)
+
+The way this could be made even better is by using a gradient along the y axis, multiplied by the noise:
+
+```cs
+public void Generate(int chunkX, int chunkY, int chunkZ, float noiseScale = 10f, float noiseScaleHeight = 20f) {
+  for (int x = 0; x < Size; ++x)
+    for (int y = 0; y < Size; ++y)
+      for (int z = 0; z < Size; ++z)
+        if (Noise.Generate((x + chunkX * Chunk.Size) / noiseScale, (y + chunkY * Chunk.Size) / noiseScaleHeight, (z + chunkZ * Chunk.Size) / noiseScale) - ((y + chunkY * Chunk.Size - 32) / 16f) > 0)
+          mBlocks.Add(new Block.Position(x, y, z), new Block());
+}
+```
+
+![first terrain](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/firstTerrain.png)
+
+That looks quite promising!
