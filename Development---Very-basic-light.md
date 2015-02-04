@@ -150,7 +150,7 @@ void main() {
 
 For now, we use the normal as an input for color to see if it works. And it does!
 
-_TODO: Add colorful normals image_
+![colorful normals](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/colorfulNormals.png)
 
 Now, for the lighting. The light of a side will depend on the y component of the normal. That means that the top side will be the most lit and the bottom will be the darkest.
 
@@ -184,4 +184,4 @@ That looks perfect!
 
 ***
 
-Finish: 341f19181595c86981bb8082718d717e2f8481d4.
+Finish: [341f191](https://github.com/chuckeles/Blockland/tree/341f19181595c86981bb8082718d717e2f8481d4).
