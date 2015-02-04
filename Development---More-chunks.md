@@ -1,0 +1,1 @@
+_Before we start, I want to point out that I have created `State` class, which handles the logic. From now on, the main code will be in `StateGame` class._
