@@ -133,3 +133,11 @@ public void Generate(int chunkX, int chunkY, int chunkZ, float noiseScale = 10f,
 ![first terrain](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/firstTerrain.png)
 
 That looks quite promising!
+
+## Performance
+
+Next-up we need to look into the performance, because the terrain above (8x8x4 chunks) takes about 15 seconds to generate event on my quite high-end machine.
+
+***
+
+Final commit: 2acaa937c45c7322210237bb8e4896a9ee4a365c.
