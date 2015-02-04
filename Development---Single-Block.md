@@ -21,7 +21,7 @@ GL.DrawElements(BeginMode.Triangles, 6, DrawElementsType.UnsignedInt, 0);
 
 And it works!
 
-_TODO: Add image_
+![one side](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/oneSide.png)
 
 ## Camera
 
@@ -59,7 +59,7 @@ However, if we move the camera, nothing happens.
 cameraTransform.Move(.5f, 0f, 0f);
 ```
 
-_TODO: The same image_
+![one side](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/oneSide.png)
 
 This is because the vertex shader doesn't yet use the view matrix. Let's fix that.
 
@@ -83,7 +83,6 @@ shader.Uniform("view", ref view);
 
 And there we go:
 
-_TODO: Add second image - moved side_
+![one side moved](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/oneSideMoved.png)
 
 ***
-
