@@ -148,3 +148,115 @@ uint[] elementData = {
                        1, 5, 4
                      };
 ```
+
+***
+
+Now that we're at it, let's implement full camera control, using mouse as well. Let's make it so pressing the left mouse button will toggle the mouse control. When it's on, mouse will be hidden, locked and controlling the camera.
+
+Let's start with the mouse locking. We'll need a few variables:
+
+```cs
+float cameraSpeed = 10f;
+float cameraRotateSpeed = 0.1f;
+
+bool mouseLock = false;
+bool mouseLeft = false;
+```
+
+Then we can lock the mouse like this:
+
+```cs
+MouseState mouseState = Mouse.GetCursorState();
+
+if (mouseState[MouseButton.Left]) {
+  if (!mouseLeft)
+    mouseLock = !mouseLock;
+}
+mouseLeft = mouseState[MouseButton.Left];
+
+if (mouseLock)
+  Mouse.SetPosition(window.Width / 2, window.Height / 2);
+```
+
+Unfortunately, this doesn't work as expected. It's kind of ugly as well. The problem is that the `OpenTK.Input.Mouse` is based on state, not on events, so I had to use the `mouseLeft` for the toggling. Another issue is that `Mouse.SetPosition` expects screen coordinates, not window coordinates.
+
+We're going to solved this by adding a method to the `Window` class:
+
+```cs
+public void CenterMouse() {
+  Mouse.SetPosition(mWindow.X + mWidth / 2, mWindow.Y + mHeight / 2);
+}
+```
+
+I also added `CursorVisible`:
+
+```cs
+public bool MouseVisible {
+  get {
+    return mWindow.CursorVisible;
+  }
+  set {
+    mWindow.CursorVisible = value;
+  }
+}
+```
+
+The `NativeWindow` provides mouse events and we need to use to get the mouse movement. So I made it public in `Window`:
+
+```cs
+public NativeWindow NativeWindow {
+  get {
+    return mWindow;
+  }
+}
+```
+
+Finally, after some tweaking, the camera code looks something like this:
+
+```cs
+// camera control
+float cameraSpeed = 10f;
+float cameraRotateSpeed = 0.003f;
+
+bool mouseLock = false;
+window.NativeWindow.MouseDown += (object sender, MouseButtonEventArgs e) => {
+  if (e.Button == MouseButton.Left) {
+    mouseLock = !mouseLock;
+    window.MouseVisible = !mouseLock;
+  }
+};
+
+// previous mouse position
+Vector2 mousePrevious = new Vector2(Mouse.GetState().X, Mouse.GetState().Y);
+
+// in LOOP
+
+// move camera
+int deltaX = (keyState[Key.D] ? 1 : 0) - (keyState[Key.A] ? 1 : 0);
+int deltaY = (keyState[Key.S] ? 1 : 0) - (keyState[Key.W] ? 1 : 0);
+
+cameraTransform.Move(deltaX * deltaTime * cameraSpeed, 0f, deltaY * deltaTime * cameraSpeed);
+
+// rotate camera
+if (mouseLock) {
+  float mouseDeltaX = mouseState.X - mousePrevious.X;
+  float mouseDeltaY = mouseState.Y - mousePrevious.Y;
+
+  cameraTransform.Rotate(Vector3.UnitY, -mouseDeltaX * cameraRotateSpeed, Transform.Space.Global);
+  cameraTransform.Rotate(Vector3.UnitX, -mouseDeltaY * cameraRotateSpeed);
+}
+
+// center mouse
+if (mouseLock)
+  window.CenterMouse();
+
+// reset mouse
+mousePrevious.X = mouseState.X;
+mousePrevious.Y = mouseState.Y;
+```
+
+This allows us to freely move and examine the block from any direction.
+
+_TODO: Add block image_
+
+There's no doubt that all this code will eventually be moved to it's own component, but for now, this will do.
