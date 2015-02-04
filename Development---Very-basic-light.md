@@ -170,7 +170,7 @@ _Note: The block color is still hardcoded into the shader._
 
 That leaves us with this.
 
-_TODO: Add image_
+![basic light](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/basicLight1.png)
 
 Let's take x and z into consideration as well.
 
@@ -180,4 +180,4 @@ float light = 0.75 + Normal.x / 8 + Normal.y / 4 + Normal.z / 10;
 
 That looks perfect!
 
-_TODO: Add image_
+![better basic light](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/basicLight2.png)
