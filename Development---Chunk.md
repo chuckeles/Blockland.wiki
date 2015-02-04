@@ -1,0 +1,3 @@
+That one block is cool, but let's get some more on screen.
+
+The way to do this is by using chunks. I will use 16x16x16 chunks (well, just one for now). Apparently that's the way Minecraft handles things. I will use one-dimensional hash-maps for block storage [[1](http://gamedev.stackexchange.com/questions/17050/which-data-structure-should-be-used-to-represent-voxel-terrain)][[2](http://0fps.net/2012/01/14/an-analysis-of-minecraft-like-engines/)].
