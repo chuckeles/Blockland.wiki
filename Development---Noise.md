@@ -20,4 +20,4 @@ _Node: I temporarily bumped the size of a chunk to 32._
 
 ***
 
-Final: fa82eed0135935c0c9eb44eabad753ffe8c7fa66.
+Final: [fa82eed](https://github.com/chuckeles/Blockland/tree/fa82eed0135935c0c9eb44eabad753ffe8c7fa66).
