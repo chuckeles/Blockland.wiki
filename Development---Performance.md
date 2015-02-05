@@ -164,3 +164,135 @@ if (block.Key.Z == Chunk.Size - 1) {
 Now if we move inside chunks, they don't generate any sides, which gives us better performance.
 
 ![chunks without sides](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/chunksWithoutSides.png)
+
+Lastly, I changed the chunk checking to:
+
+```cs
+if (block.Key.Z == Chunk.Size - 1) {
+  if (chunkFront != null) {
+    if (chunkFront.Blocks.ContainsKey(new Vector3i(block.Key.X, block.Key.Y, 0)))
+      front = false;
+  }
+  else
+    front = false;
+}
+```
+
+So now it doesn't create even the world boundaries.
+
+Then we change the block color and world size:
+
+![green world](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/greenWorld.png)
+
+## Threading
+
+Now to the actual performance. We will spawn a worker thread which will generate, build and create chunks, while the main thread can continue rendering.
+
+Let's create a new static method `Worker` and also make `Generate` and `Build` static as well.
+
+```cs
+public static void Worker() {
+}
+
+public static void GenerateChunk(Chunk chunk, int height) {
+  // ...
+
+public static void BuildChunk(Chunk chunk, Dictionary<Vector3i, Chunk> chunks) {
+  // ...
+```
+
+_Note: We have to pass height and chunks dictionary._
+
+Then in `Create`, instead of generating and building, we'll just spawn a thread:
+
+```cs
+Thread worker = new Thread(Worker);
+worker.Start();
+```
+
+The plan is like this: We'll create a queue of chunks that need to be processed. This are all the chunks that are not `Ready`. The worker will than take chunks from this queue and process them, one by one.
+
+Before I forget, we have to change the `Update` method to synchronize the queue it's using:
+
+```cs
+public void Update() {
+  lock (mReadyChunks) {
+    while (mReadyChunks.Count > 0)
+      State.Current.AddGameObject(mReadyChunks.Dequeue());
+  }
+}
+```
+
+***
+
+The worker function will cycle while there's a state:
+
+```cs
+public static void Worker() {
+  while (!Interlocked.Equals(State.Current, null)) {
+
+  }
+}
+```
+
+Now, because this is a static method, we need to pass the world object somehow.
+
+```cs
+Thread worker = new Thread(Worker);
+worker.Start(this);
+```
+
+```cs
+public static void Worker(object parameter) {
+  World world = parameter as World;
+
+  while (!Interlocked.Equals(State.Current, null)) {
+
+  }
+}
+```
+
+Inside, we'll pick a chunk to be processed and decide what to do with it:
+
+```cs
+Chunk chunk;
+
+lock (world.mChunksToProcess) {
+  if (world.mChunksToProcess.Count > 0)
+    chunk = world.mChunksToProcess.Dequeue();
+  else
+    continue;
+}
+
+// what to do
+switch (chunk.CurrentState) {
+  case Chunk.State.Empty:
+    // generate
+    GenerateChunk(chunk, world.mHeight);
+
+    // put to queue for processing
+    lock (world.mChunksToProcess) {
+      world.mChunksToProcess.Enqueue(chunk);
+    }
+
+    break;
+
+  case Chunk.State.Generated:
+    // build
+    BuildChunk(chunk, world.mChunks);
+
+    // create game object
+    GameObject chunkObject = new GameObject();
+
+    chunkObject.AddComponent(new Transform(chunk.Position.X * Chunk.Size * Block.Size, chunk.Position.Y * Chunk.Size * Block.Size, chunk.Position.Z * Chunk.Size * Block.Size));
+    chunkObject.AddComponent(chunk);
+
+    lock (world.mReadyChunks) {
+      world.mReadyChunks.Enqueue(chunkObject);
+    }
+
+    break;
+}
+```
+
+If we run this code, it crashes soon after. That is because `BuildChunk` tries to build the buffer object without a context.
