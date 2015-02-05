@@ -105,8 +105,62 @@ public class World {
 
 We have basically moved all the chunk handling to the `World` so it can later be multi-threaded. This code works well, but we have an opportunity here:
 
-_TODO: Add image - chunks with sides_
+![chunks with sides](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/chunksWithSides.png)
 
-Chunks generate their sides event when there's another chunk that obscures them. This creates a lot of unnecessary geometry we can get rid of and increase performance.
+Chunks generate their sides even when there's another chunk that obscures them. This creates a lot of unnecessary geometry we can get rid of and increase performance.
 
 Basically, when generating the side, we not only check for neighbor blocks but also neighbor chunks and their blocks.
+
+First, we move to conditions for the block sides to one place:
+
+```cs
+foreach (var block in chunk.Blocks) {
+  // position
+  float x = (block.Key.X - Chunk.Size / 2) * Block.Size;
+  float y = (block.Key.Y - Chunk.Size / 2) * Block.Size;
+  float z = (block.Key.Z - Chunk.Size / 2) * Block.Size;
+
+  // sides
+  bool front = !chunk.Blocks.ContainsKey(new Vector3i(block.Key.X, block.Key.Y, block.Key.Z + 1));
+  bool back = !chunk.Blocks.ContainsKey(new Vector3i(block.Key.X, block.Key.Y, block.Key.Z - 1));
+  bool right = !chunk.Blocks.ContainsKey(new Vector3i(block.Key.X + 1, block.Key.Y, block.Key.Z));
+  bool left = !chunk.Blocks.ContainsKey(new Vector3i(block.Key.X - 1, block.Key.Y, block.Key.Z));
+  bool top = !chunk.Blocks.ContainsKey(new Vector3i(block.Key.X, block.Key.Y + 1, block.Key.Z));
+  bool bottom = !chunk.Blocks.ContainsKey(new Vector3i(block.Key.X, block.Key.Y - 1, block.Key.Z));
+
+  if (front)
+    // generate front side
+
+  // ...
+```
+
+Now, let's also check for neighbor chunks:
+
+```cs
+Chunk chunkFront;
+mChunks.TryGetValue(new Vector3i(chunk.Position.X, chunk.Position.Y, chunk.Position.Z + 1), out chunkFront);
+Chunk chunkBack;
+mChunks.TryGetValue(new Vector3i(chunk.Position.X, chunk.Position.Y, chunk.Position.Z - 1), out chunkBack);
+Chunk chunkRight;
+mChunks.TryGetValue(new Vector3i(chunk.Position.X + 1, chunk.Position.Y, chunk.Position.Z), out chunkRight);
+Chunk chunkLeft;
+mChunks.TryGetValue(new Vector3i(chunk.Position.X - 1, chunk.Position.Y, chunk.Position.Z), out chunkLeft);
+Chunk chunkTop;
+mChunks.TryGetValue(new Vector3i(chunk.Position.X, chunk.Position.Y + 1, chunk.Position.Z), out chunkTop);
+Chunk chunkBottom;
+mChunks.TryGetValue(new Vector3i(chunk.Position.X, chunk.Position.Y - 1, chunk.Position.Z), out chunkBottom);
+```
+
+For each block, if it is on the chunk boundary, we also check neighbor chunk and it's blocks:
+
+```cs
+if (block.Key.Z == Chunk.Size - 1) {
+  if (chunkFront != null && chunkFront.Blocks.ContainsKey(new Vector3i(block.Key.X, block.Key.Y, 0)))
+    front = false;
+}
+// same for other sides
+```
+
+Now if we move inside chunks, they don't generate any sides, which gives us better performance.
+
+![chunks without sides](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/chunksWithoutSides.png)
