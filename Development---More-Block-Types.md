@@ -138,3 +138,31 @@ if (y < localHeight && !cave) {
 ```
 
 ![caves](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/caves.png)
+
+***
+
+I've decided to switch to library `libnoise`. This library has many more noise types. The heightmap generation then looks like this:
+
+```cs
+float noiseHeight = (float)perlin.GetValue(
+  (x + chunk.Position.X * Chunk.Size), 0f,
+  (z + chunk.Position.Z * Chunk.Size)) * height * Chunk.Size / 3f + height * Chunk.Size / 2;
+```
+
+And the caves:
+
+```cs
+float cave = (float)ridged.GetValue(
+  (x + chunk.Position.X * Chunk.Size),
+  (y + chunk.Position.Y * Chunk.Size),
+  (z + chunk.Position.Z * Chunk.Size));
+
+if (cave > 0.8f)
+  continue;
+```
+
+![better noise](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/betterNoise.png)
+
+***
+
+Final commit: [951fa36](https://github.com/chuckeles/Blockland/commit/951fa36cf77d7f08f0b74ee44daad1dc25265b3f).
