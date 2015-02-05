@@ -296,3 +296,72 @@ switch (chunk.CurrentState) {
 ```
 
 If we run this code, it crashes soon after. That is because `BuildChunk` tries to build the buffer object without a context.
+
+I tried to fix this by creating a context in the thread (see [50c9782](https://github.com/chuckeles/Blockland/commit/50c9782415e0c5d0486c6ca3789f1e86e9d8f932)), but I couldn't solve the problem.
+
+![fail](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/threadFail.png)
+
+Looks like we'll have to do it the simple way. We will only create float array in the thread and copy it to the buffer object in the `Update` method in the main thread. This will hopefully work.
+
+Let's create a new structure that will hold information about chunk to build:
+
+```cs
+public struct ChunkToBuild {
+  public Chunk Chunk;
+  public float[] Vertices;
+  public uint[] Elements;
+
+  public ChunkToBuild(Chunk chunk, float[] vertices, uint[] elements) {
+    Chunk = chunk;
+    Vertices = vertices;
+    Elements = elements;
+  }
+}
+```
+
+Then we add a queue of chunks to build:
+
+```cs
+private Queue<ChunkToBuild> mChunksToBuild = new Queue<ChunkToBuild>();
+```
+
+The `Build` method will not copy the data to the buffer, but instead add the chunk to this list:
+
+```cs
+lock (buildQueue) {
+  buildQueue.Enqueue(new ChunkToBuild(chunk, vertices, elements));
+}
+```
+
+Then, in the `Update` method (which is in the main thread), we'll copy the data and make a game object:
+
+```cs
+lock (mChunksToBuild) {
+  if (mChunksToBuild.Count > 0) {
+    ChunkToBuild buildInfo = mChunksToBuild.Dequeue();
+    Chunk chunk = buildInfo.Chunk;
+
+    // copy data to buffer
+    chunk.ArrayObject.Bind();
+    chunk.Vertices.CopyData(buildInfo.Vertices, true);
+    chunk.Elements.CopyData(buildInfo.Elements, true);
+
+    ShaderProgram.Current.Attribute("inPosition", 3, sizeof(float) * 6, 0);
+    ShaderProgram.Current.Attribute("inNormal", 3, sizeof(float) * 6, sizeof(float) * 3);
+
+    // create game object
+    GameObject chunkObject = new GameObject();
+
+    chunkObject.AddComponent(new Transform(chunk.Position.X * Chunk.Size * Block.Size, chunk.Position.Y * Chunk.Size * Block.Size, chunk.Position.Z * Chunk.Size * Block.Size));
+    chunkObject.AddComponent(chunk);
+
+    State.Current.AddGameObject(chunkObject);
+  }
+}
+```
+
+_Note: see [c08f229](https://github.com/chuckeles/Blockland/commit/c08f229e19192af7ebe6e263d766122f44da1ed9)_
+
+This... surprisingly works!
+
+![spawning chunks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/spawningChunks.png)
