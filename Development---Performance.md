@@ -360,8 +360,12 @@ lock (mChunksToBuild) {
 }
 ```
 
-_Note: see [c08f229](https://github.com/chuckeles/Blockland/commit/c08f229e19192af7ebe6e263d766122f44da1ed9)_
+_Note: see [c08f229](https://github.com/chuckeles/Blockland/commit/c08f229e19192af7ebe6e263d766122f44da1ed9)._
 
 This... surprisingly works!
 
 ![spawning chunks](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/spawningChunks.png)
+
+***
+
+Final commit: [09d31ad](https://github.com/chuckeles/Blockland/commit/09d31ade556887aa41009644d80ce7dd4552f776)
