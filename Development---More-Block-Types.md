@@ -1,6 +1,6 @@
 So far, out world is all green.
 
-![https://raw.githubusercontent.com/chuckeles/Blockland/master/development/greenWorld2.png](green world)
+![green world](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/greenWorld2.png)
 
 Let's use 2 more block types. Green will be grass, which will be only on the top. Then where will be dirt, which will be 4-6 blocks in the ground. Below that will be stone.
 
@@ -108,4 +108,6 @@ if (y < localHeight) {
 
   chunk.Blocks.Add(new Vector3i(x, y, z), new Block(type));
 }
-``` 
+```
+
+![layers](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/layers.png)
