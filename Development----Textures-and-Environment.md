@@ -51,4 +51,4 @@ void main() {
 }
 ```
 
-![first texture](https://raw.githubusercontent.com/chuckeles/Blockland/master/textures/firstTexture.png)
+![first texture](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/firstTexture.png)
