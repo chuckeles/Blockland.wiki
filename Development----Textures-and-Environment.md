@@ -115,3 +115,49 @@ The result is great.
 ![first array texture](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/firstArrayTexture.png)
 
 ## Textures and Block Types
+
+To have different texture for different blocks, we have to use 3D texture coordinates and save the block type in z coordinate.
+
+```cs
+float texture = 0f;
+switch (block.Value.BlockType) {
+  case Block.Type.Grass:
+    texture = 2f;
+    break;
+
+  case Block.Type.Dirt:
+    texture = 1f;
+    break;
+}
+```
+
+```cs
+float[] frontVertices = {
+                        x, y, z+Block.Size,                       0f, 0f, 1f, 0f, 0f, texture,
+                        x+Block.Size, y, z+Block.Size,            0f, 0f, 1f, 1f, 0f, texture,
+                        x+Block.Size, y+Block.Size, z+Block.Size, 0f, 0f, 1f, 1f, 1f, texture,
+                        x, y+Block.Size, z+Block.Size,            0f, 0f, 1f, 0f, 1f, texture
+                      };
+```
+
+And modify the shaders a bit:
+
+```glsl
+in vec3 inTexCoord;
+out vec3 TexCoord;
+```
+
+```glsl
+in vec3 TexCoord;
+
+outColor = texture(Texture, TexCoord) * vec4(light, light, light, 1.0);
+```
+
+![textures 1](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/textures1.png)
+![textures 2](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/textures2.png)
+
+Aside from the bad textures (please forgive my artistic skills), the result is awesome! All it needs is just some better lighting.
+
+***
+
+Final commit: [a9a7689](https://github.com/chuckeles/Blockland/commit/a9a76896f6447e0de2196b0ef208443e2719f34c)
