@@ -6,13 +6,14 @@ Instead of just using 2D perlin noise as a heightmap, the generation now uses 2D
 
 This generation produces very cool results.
 
-_TODO: Add image._
+![3d noise 1](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/3dNoise1.png)
+![3d noise 2](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/3dNoise2.png)
 
 ## Enviroment
 
 I have added sky color and a fog. This introduces a bit of depth to the world and makes it look nicer.
 
-_TODO: Add image._
+![fog](https://raw.githubusercontent.com/chuckeles/Blockland/master/development/fog.png)
 
 ## Multithreading
 
